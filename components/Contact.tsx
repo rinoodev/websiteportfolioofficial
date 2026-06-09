@@ -5,23 +5,21 @@ import { CONTACT_INFO } from '../constants';
 const Contact: React.FC = () => {
   const whatsappNumber = "6287787101391";
   const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-  // Use a QR code API to generate the QR for the WhatsApp URL
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(whatsappUrl)}`;
 
   return (
-    <section id="contact" className="py-24 bg-slate-50 dark:bg-slate-900/50 transition-colors">
+    <section id="contact" className="py-20 md:py-28 bg-slate-50 dark:bg-slate-900/50 transition-colors">
       <div className="container mx-auto px-4 lg:px-24">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-2 relative inline-block">
+
+        {/* Section Header */}
+        <div className="text-center mb-12 md:mb-16">
+          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">
+            Get In Touch
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
             Contact Me
-            <motion.span 
-              className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-full"
-              initial={{ width: 0 }}
-              whileInView={{ width: 48 }}
-              viewport={{ once: true }}
-            />
           </h2>
+          <div className="mt-3 mx-auto w-12 h-1 rounded-full bg-primary"></div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center max-w-6xl mx-auto">
@@ -122,6 +120,7 @@ const Contact: React.FC = () => {
             </div>
           </motion.div>
         </div>
+
       </div>
     </section>
   );

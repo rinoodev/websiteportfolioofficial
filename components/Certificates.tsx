@@ -20,9 +20,9 @@ const Certificates: React.FC = () => {
 
   const variants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 300 : -300,
+      x: direction > 0 ? 260 : -260,
       opacity: 0,
-      scale: 0.9,
+      scale: 0.95,
     }),
     center: {
       zIndex: 1,
@@ -32,41 +32,36 @@ const Certificates: React.FC = () => {
     },
     exit: (direction: number) => ({
       zIndex: 0,
-      x: direction < 0 ? 300 : -300,
+      x: direction < 0 ? 260 : -260,
       opacity: 0,
-      scale: 0.9,
+      scale: 0.95,
     }),
   };
 
   return (
-    <section id="certificates" className="py-24 bg-white dark:bg-dark transition-colors overflow-hidden">
+    <section
+      id="certificates"
+      className="py-20 md:py-28 bg-slate-50 dark:bg-dark transition-colors overflow-hidden"
+    >
       <div className="container mx-auto px-4 lg:px-24">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-2">Certificates</h2>
-          <span className="text-slate-500 dark:text-slate-400">My Achievements</span>
+
+        {/* Section Header */}
+        <div className="text-center mb-12 md:mb-16">
+          <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">
+            Achievements
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
+            My Certificates
+          </h2>
+          <div className="mt-3 mx-auto w-12 h-1 rounded-full bg-primary" />
         </div>
 
-        <div className="relative max-w-3xl mx-auto h-[450px] md:h-[400px] flex items-center justify-center">
-          {/* Navigation Buttons */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-2 md:-left-16 z-20 p-3 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm text-primary shadow-lg border border-slate-100 dark:border-slate-700 hover:bg-primary hover:text-white transition-all transform hover:scale-110 active:scale-95"
-            aria-label="Previous Slide"
-          >
-            <ChevronLeft size={24} className="md:w-8 md:h-8" />
-          </button>
-          
-          <button
-            onClick={nextSlide}
-            className="absolute right-2 md:-right-16 z-20 p-3 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm text-primary shadow-lg border border-slate-100 dark:border-slate-700 hover:bg-primary hover:text-white transition-all transform hover:scale-110 active:scale-95"
-            aria-label="Next Slide"
-          >
-            <ChevronRight size={24} className="md:w-8 md:h-8" />
-          </button>
+        {/* Slider Wrapper */}
+        <div className="relative max-w-2xl mx-auto">
 
-          {/* Slider Content */}
-          <div className="w-full relative h-full flex items-center justify-center">
-             <AnimatePresence initial={false} custom={direction} mode="wait">
+          {/* Cards */}
+          <div className="relative h-[380px] md:h-[370px] flex items-center justify-center">
+            <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={activeIndex}
                 custom={direction}
@@ -75,32 +70,59 @@ const Certificates: React.FC = () => {
                 animate="center"
                 exit="exit"
                 transition={{
-                  x: { type: "spring", stiffness: 300, damping: 30 },
-                  opacity: { duration: 0.2 }
+                  x: { type: 'spring', stiffness: 320, damping: 32 },
+                  opacity: { duration: 0.18 },
+                  scale: { duration: 0.18 },
                 }}
-                className="absolute w-full px-0 md:px-4"
+                className="absolute w-full px-10 md:px-0"
               >
                 <CertificateCard data={CERTIFICATES_DATA[activeIndex]} />
               </motion.div>
             </AnimatePresence>
           </div>
+
+          {/* Nav Buttons — outside the card, centered vertically */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-0 md:-left-14 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-md border border-slate-200 dark:border-slate-700 hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 hover:scale-105 active:scale-95"
+            aria-label="Previous"
+          >
+            <ChevronLeft size={20} />
+          </button>
+
+          <button
+            onClick={nextSlide}
+            className="absolute right-0 md:-right-14 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-md border border-slate-200 dark:border-slate-700 hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 hover:scale-105 active:scale-95"
+            aria-label="Next"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
-        {/* Dots Pagination */}
-        <div className="flex justify-center gap-2 mt-4 md:mt-12">
-          {CERTIFICATES_DATA.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                setDirection(index > activeIndex ? 1 : -1);
-                setActiveIndex(index);
-              }}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === activeIndex ? 'bg-primary w-8' : 'bg-slate-300 dark:bg-slate-700'
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+
+        {/* Dots + Counter */}
+        <div className="flex flex-col items-center gap-3 mt-8">
+          <div className="flex items-center gap-2">
+            {CERTIFICATES_DATA.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => {
+                  setDirection(index > activeIndex ? 1 : -1);
+                  setActiveIndex(index);
+                }}
+                className={`rounded-full transition-all duration-300 ${
+                  index === activeIndex
+                    ? 'bg-primary w-7 h-2.5'
+                    : 'bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 w-2.5 h-2.5'
+                }`}
+                aria-label={`Slide ${index + 1}`}
+              />
+            ))}
+          </div>
+          <span className="text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+            {activeIndex + 1} / {CERTIFICATES_DATA.length}
+          </span>
         </div>
+
       </div>
     </section>
   );

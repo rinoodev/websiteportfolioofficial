@@ -17,6 +17,7 @@ import { NavLink, SocialLink, SkillCategory, Certificate, Education, Project, Co
 export const NAV_LINKS: NavLink[] = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Skills', href: '#skills' },
   { name: 'Certificates', href: '#certificates' },
   { name: 'Education', href: '#education' },
@@ -174,21 +175,39 @@ export const SKILLS_DATA: SkillCategory[] = [
 export const CERTIFICATES_DATA: Certificate[] = [
   {
     id: 1,
-    title: "@america level up with A.I ",
+    title: "Certificate Of Participation for @america level up with A.I ",
     issuer: "Collaboration between Clevio And @america",
     image: "img/sertifikat.jpeg" // Placeholder
   },
   {
     id: 2,
-    title: "LCGN 2023",
+    title: "Certificate Of Participation for LCGN 2023",
     issuer: "Clevio",
     image: "img/sertifikat2.jpeg" // Placeholder
   },
   {
     id: 3,
-    title: "LCGN 2025",
+    title: "Certificate Of Participation for LCGN 2025",
     issuer: "Clevio",
     image: "img/sertifikat3.jpeg" // Placeholder
+  },
+  {
+    id: 4,
+    title: "Certificate Of Appreciation for PKL from Industrial",
+    issuer: "PT Bizpro Indotama",
+    image: "img/sertifikat4.jpeg" // Placeholder
+  },
+  {
+    id: 5,
+    title: "Certificate Of Appreciation for PKL from School",
+    issuer: "SMKN 1 Gunungputri",
+    image: "img/sertifikat5.jpeg" // Placeholder
+  },
+  {
+    id: 6,
+    title: "Certificate Of Appreciation for BPH ROHIS Period 2025 - 2026",
+    issuer: "ROHIS SMKN 1 Gunungputri",
+    image: "img/sertifikat6.jpeg" // Placeholder
   },
 ];
 
@@ -215,6 +234,13 @@ export const PROJECTS_DATA: Project[] = [
     description: "A web-based Rohis platform built with React and Tailwind CSS, showcasing dummy data to simulate features such as activities, organizational structure, articles, and gallery.",
     image: "img/img1.png", // Placeholder for Mac/code
     repoUrl: "https://github.com/rinoodev/websiterohisriyadushshalihinofficial"
+  },
+  {
+    id: 3,
+    title: "Digital Library Platform",
+    description: "A full-stack Digital Library platform built with Blade and Tailwind CSS.",
+    image: "img/img3.png", // Placeholder for Mac/code
+    repoUrl: "https://github.com/rinoodev/ProjectUKK"
   },
 ];
 

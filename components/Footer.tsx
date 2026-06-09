@@ -6,7 +6,7 @@ const Footer: React.FC = () => {
     <footer className="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 pt-16 pb-8">
        <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-primary mb-4">Rino Ongkowijoyo</h2>
-          <p className="text-slate-500 mb-8">UI/UX Designer | Fullstack Web Developer</p>
+          <p className="text-slate-500 mb-8">UI/UX Designer | Fullstack Developer</p>
           
           <div className="flex justify-center gap-6 mb-8">
              {SOCIAL_LINKS.map(link => (

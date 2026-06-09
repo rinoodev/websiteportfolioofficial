@@ -23,6 +23,7 @@ export interface Certificate {
   title: string;
   issuer: string;
   image: string;
+  link?: string; // tambahkan ini
 }
 
 export interface Education {
